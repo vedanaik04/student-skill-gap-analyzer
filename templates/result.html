@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Gap Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Skill Gap Analysis Report</h2>
+    <p style="text-align:center; color:#555;">
+        Helping students understand and bridge their job skill gaps
+    </p>
+
+    <hr>
+
+    <p><strong>Name:</strong> {{ name }}</p>
+    <p><strong>Job Role:</strong> {{ role }}</p>
+
+    <!-- Readiness Badge -->
+    <div class="
+        {% if readiness <= 40 %}
+            readiness low
+        {% elif readiness <= 70 %}
+            readiness medium
+        {% else %}
+            readiness high
+        {% endif %}
+    ">
+        Job Readiness: {{ readiness }}%
+    </div>
+
+    <!-- Readiness Meaning -->
+    <p style="text-align:center; font-size:14px; color:#555;">
+        {% if readiness <= 40 %}
+            🔴 Needs Improvement
+        {% elif readiness <= 70 %}
+            🟡 Partially Job-Ready
+        {% else %}
+            🟢 Job-Ready
+        {% endif %}
+    </p>
+
+    <hr>
+
+    <h3 class="matched">Matched Skills ✅</h3>
+    <ul>
+        {% for skill in matched_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3 class="missing">Missing Skills ❌</h3>
+    <ul>
+        {% for skill in missing_skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Learning Recommendations 📘</h3>
+    <ul>
+        {% for skill, link in recommendations.items() %}
+            <li>
+                Learn <b>{{ skill }}</b> →
+                <a href="{{ link }}" target="_blank">Start Learning</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <!-- Future Scope -->
+    <h3>Future Enhancements 🚀</h3>
+    <ul>
+        <li>AI-based resume parsing</li>
+        <li>Live job role skill updates</li>
+        <li>Personalized learning roadmap</li>
+    </ul>
+
+    <br>
+    <a href="/">⬅ Analyze Another Profile</a>
+
+</div>
+
+</body>
+</html>

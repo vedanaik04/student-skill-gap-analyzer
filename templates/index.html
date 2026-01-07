@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Skill Gap Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const skills = document.getElementById("skills").value.trim();
+
+            const namePattern = /^[A-Za-z ]+$/;
+            const skillsPattern = /^[A-Za-z, ]+$/;
+
+            if (!namePattern.test(name)) {
+                alert("Name should contain only alphabets and spaces.");
+                return false;
+            }
+
+            if (!skillsPattern.test(skills)) {
+                alert("Skills should contain only alphabets, separated by commas.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Skill Gap Analyzer</h1>
+    <p style="text-align:center; color:#555;">
+        Analyze your technical and professional skills for job readiness
+    </p>
+
+    <form action="/analyze" method="post" onsubmit="return validateForm()">
+
+        <label>Enter Your Name:</label>
+        <input type="text" id="name" name="name" placeholder="Veda Naik" required>
+
+        <label>Enter Your Skills (comma separated):</label>
+        <input type="text" id="skills" name="skills"
+               placeholder="Python, Communication, SQL" required>
+
+        <label>Select Job Role:</label>
+        <select name="role">
+            <option value="Python Developer">Python Developer</option>
+            <option value="Web Developer">Web Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="Software Engineer (Fresher)">Software Engineer (Fresher)</option>
+            <option value="Data Scientist">Data Scientist</option>
+        </select>
+
+        <button type="submit">Analyze Skill Gap</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
